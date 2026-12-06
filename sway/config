@@ -123,6 +123,18 @@ default_border pixel 1
     bindsym $mod+Shift+Down move down
     bindsym $mod+Shift+Up move up
     bindsym $mod+Shift+Right move right
+
+    # Move the current workspace to the adjacent screen
+    bindsym $mod+Ctrl+Left  move workspace to output left
+    bindsym $mod+Ctrl+Right move workspace to output right
+    bindsym $mod+Ctrl+Up    move workspace to output up
+    bindsym $mod+Ctrl+Down  move workspace to output down
+
+    # Vim-key variants, if you use them
+    bindsym $mod+Ctrl+h move workspace to output left
+    bindsym $mod+Ctrl+l move workspace to output right
+
+
 #
 # Workspaces:
 #
@@ -160,7 +172,7 @@ default_border pixel 1
     bindsym $mod+Shift+7 move container to workspace 7
     bindsym $mod+Shift+8 move container to workspace 8
     bindsym $mod+Shift+9 move container to workspace 9
-    bindsym $mod+Shift+0 move container to workspace 0
+    bindsym $mod+Shift+0 move container to workspace 10
     bindsym $mod+Shift+F1 move container to workspace F1
     bindsym $mod+Shift+F2 move container to workspace F2
     bindsym $mod+Shift+F3 move container to workspace F3
@@ -268,6 +280,18 @@ bindsym $mod+r mode "resize"
     # Special key to take a screenshot with grim
     bindsym Print exec grim
 
+    bindsym $mod+i exec ~/bin/screenlock
+
+
+# DUNST
+exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP=sway
+exec dunst
+bindsym $mod+n           exec dunstctl close
+bindsym $mod+Shift+n     exec dunstctl close-all
+bindsym $mod+grave       exec dunstctl history-pop
+bindsym $mod+period      exec dunstctl context
+bindsym $mod+Shift+grave exec dunstctl set-paused toggle
+
 #
 # Status Bar:
 #
@@ -289,5 +313,6 @@ exec_always 'pgrep -x waybar >/dev/null && pkill -SIGUSR2 -x waybar || waybar'
 
 # Screen arrangements
 exec kanshi
+exec_always kanshictl reload
 
 include /etc/sway/config.d/*
