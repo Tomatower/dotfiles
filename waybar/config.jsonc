@@ -55,7 +55,7 @@
     "format": "{icon}",
     "format-icons": { "activated": "\uf06e", "deactivated": "\uf070" },
     "tooltip-format-activated": "Screen stays awake",
-    "tooltip-format-deactivated": "Screen may sleep"
+    "tooltip-format-deactivated": "Screen may sleep {timeleft}/{timeout}"
   },
 
   "custom/dunst": {
